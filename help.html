@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Fund — Small Help. Real Impact.</title>
+    <meta name="description"
+        content="Support people who genuinely need help, and see exactly how your contribution makes a difference.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23147A5E'/%3E%3Cpath d='M16 24.5C16 24.5 7.5 19.4 7.5 13.2C7.5 10.3 9.8 8 12.6 8C14 8 15.3 8.7 16 9.8C16.7 8.7 18 8 19.4 8C22.2 8 24.5 10.3 24.5 13.2C24.5 19.4 16 24.5 16 24.5Z' fill='white'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================================
+       Helping Fund — all styles
+       Warm paper white, deep trust-green accent,
+       Fraunces (display) + Figtree (body)
+       ========================================================= */
+        :root {
+            --paper: #FAF9F5;
+            --card: #FFFFFF;
+            --ink: #1B2A25;
+            --ink-soft: #5A6B64;
+            --ink-faint: #8A968F;
+            --line: #E8E4DA;
+            --line-strong: #D9D3C5;
+
+            --accent: #147A5E;
+            --accent-strong: #0E6A50;
+            --accent-tint: #E8F2EE;
+            --accent-mid: #6FAE97;
+            --accent-light: #C7DED4;
+            --deep: #0D3B2F;
+
+            --shadow-sm: 0 1px 2px rgba(23, 37, 32, .06);
+            --shadow-md: 0 12px 30px -14px rgba(23, 37, 32, .18);
+            --shadow-lg: 0 28px 52px -22px rgba(23, 37, 32, .30);
+
+            --r-sm: 12px;
+            --r-md: 18px;
+            --r-lg: 26px;
+
+            --display: "Fraunces", Georgia, serif;
+            --body: "Figtree", -apple-system, "Segoe UI", sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        ::selection {
+            background: var(--accent-light);
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(20, 122, 94, .4);
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin-inline: auto;
+        }
+
+        .section {
+            padding: 96px 0;
+        }
+
+        .section-sm {
+            padding: 0 0 96px;
+        }
+
+        .section-tint {
+            background: #fff;
+            border-block: 1px solid var(--line);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--display);
+            font-weight: 600;
+            line-height: 1.14;
+            letter-spacing: -.01em;
+        }
+
+        h2 {
+            font-size: clamp(26px, 3.4vw, 38px);
+        }
+
+        /* ---- SPA views ---- */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* ---- Eyebrow & tags ---- */
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+            margin-bottom: 10px;
+        }
+
+        /* ---- Buttons ---- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 13px 24px;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .25s ease, background .2s ease, border-color .2s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-strong);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--ink);
+            background: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-light {
+            background: #fff;
+            color: var(--deep);
+        }
+
+        .btn-light:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .4);
+        }
+
+        .btn-ghost-light {
+            background: transparent;
+            border-color: rgba(255, 255, 255, .4);
+            color: #fff;
+        }
+
+        .btn-ghost-light:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .btn-sm {
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .link-more {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--accent-strong);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .link-more:hover {
+            text-decoration: underline;
+        }
+
+        /* ---- Header ---- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(250, 249, 245, .9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+            transition: box-shadow .3s ease;
+        }
+
+        .site-header.scrolled {
+            box-shadow: 0 8px 24px -16px rgba(23, 37, 32, .25);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            height: 70px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -.01em;
+        }
+
+        .site-nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--ink-soft);
+            padding: 6px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color .2s, border-color .2s;
+        }
+
+        .site-nav a:hover {
+            color: var(--ink);
+        }
+
+        .site-nav a.active {
+            color: var(--accent-strong);
+            border-bottom-color: var(--accent);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+
+        .nav-toggle span+span {
+            margin-top: 5px;
+        }
+
+        .nav-open .nav-toggle span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-open .nav-toggle span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-open .nav-toggle span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ---- Hero ---- */
+        .hero {
+            padding: 64px 0 100px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.04fr .96fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(42px, 5.6vw, 68px);
+            line-height: 1.03;
+            letter-spacing: -.02em;
+            margin-bottom: 22px;
+        }
+
+        .mask {
+            display: block;
+            overflow: hidden;
+            padding-bottom: .08em;
+            margin-bottom: -.08em;
+        }
+
+        .mask-inner {
+            display: block;
+        }
+
+        .js .mask-inner {
+            transform: translateY(112%);
+            animation: rise .9s cubic-bezier(.22, .61, .2, 1) forwards;
+            animation-delay: calc(.15s + var(--d, 0s));
+        }
+
+        @keyframes rise {
+            to {
+                transform: none;
+            }
+        }
+
+        .hero-title .line-2 {
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--ink-soft);
+            max-width: 46ch;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .trust-row {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 26px;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        .trust-row li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink-soft);
+        }
+
+        .trust-row svg {
+            color: var(--accent-strong);
+            flex: none;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-photo {
+            position: relative;
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 7 / 8;
+            margin-left: auto;
+            width: 100%;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-verified {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+        }
+
+        .kenburns img {
+            animation: kenburns 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenburns {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.07) translate(-1.2%, .8%);
+            }
+        }
+
+        .hero-receipt {
+            position: absolute;
+            left: -34px;
+            bottom: 26px;
+            width: min(310px, 84%);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r-md);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-lg);
+            animation: floaty 7s ease-in-out infinite;
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        .receipt-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-bottom: 10px;
+        }
+
+        .receipt-pct {
+            color: var(--accent-strong);
+            font-size: 13px;
+        }
+
+        .receipt-title {
+            font-family: var(--display);
+            font-size: 18px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .receipt-nums {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-top: 10px;
+            color: var(--ink-soft);
+        }
+
+        .receipt-nums strong {
+            color: var(--ink);
+        }
+
+        .receipt-link {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-strong);
+            text-decoration: none;
+        }
+
+        .receipt-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ---- Stats band ---- */
+        .stats-band {
+            background: #fff;
+            border-block: 1px solid var(--line);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .stat {
+            padding: 42px 30px;
+            position: relative;
+        }
+
+        .stat+.stat::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 28px;
+            bottom: 28px;
+            width: 1px;
+            background: var(--line);
+        }
+
+        .stat-num {
+            font-family: var(--display);
+            font-size: clamp(30px, 3.6vw, 44px);
+            font-weight: 600;
+            letter-spacing: -.01em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            margin-top: 6px;
+            color: var(--ink-soft);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 38px;
+            flex-wrap: wrap;
+        }
+
+        /* ---- Case cards ---- */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 24px;
+        }
+
+        .case-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .case-media {
+            position: relative;
+            display: block;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .case-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .8s ease;
+        }
+
+        .case-card:hover .case-media img {
+            transform: scale(1.05);
+        }
+
+        .card-verified {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+        }
+
+        .case-body {
+            padding: 20px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .case-title {
+            font-size: 20px;
+        }
+
+        .case-title a {
+            text-decoration: none;
+        }
+
+        .case-title a:hover {
+            color: var(--accent-strong);
+        }
+
+        .case-desc {
+            color: var(--ink-soft);
+            font-size: 14.5px;
+            flex: 1;
+        }
+
+        .case-figures {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .fig-raised {
+            font-weight: 700;
+        }
+
+        .fig-goal {
+            color: var(--ink-faint);
+        }
+
+        .case-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+            gap: 10px;
+        }
+
+        .case-meta {
+            font-size: 13px;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        .chip {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .chip-cat {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            background: rgba(255, 255, 255, .94);
+            color: var(--ink);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-chips .chip-cat {
+            position: static;
+            background: var(--accent-tint);
+            color: var(--accent-strong);
+        }
+
+        .badge-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--accent-tint);
+            color: var(--accent-strong);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .02em;
+        }
+
+        .badge-verified.on-photo {
+            background: rgba(255, 255, 255, .95);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .progress {
+            height: 8px;
+            background: #EEEAE0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 1.1s cubic-bezier(.22, .61, .2, 1);
+        }
+
+        /* ---- Split section ---- */
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .split-copy {
+            color: var(--ink-soft);
+            font-size: 16.5px;
+            max-width: 52ch;
+            margin-top: 14px;
+        }
+
+        .allocation-bar {
+            display: flex;
+            height: 16px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: #EFECE2;
+            margin: 30px 0 22px;
+        }
+
+        .seg {
+            height: 100%;
+            width: 0;
+            transition: width 1s cubic-bezier(.22, .61, .2, 1);
+        }
+
+        .seg-a {
+            background: var(--accent);
+            transition-delay: .05s;
+        }
+
+        .seg-b {
+            background: var(--accent-mid);
+            transition-delay: .3s;
+        }
+
+        .seg-c {
+            background: var(--accent-light);
+            transition-delay: .55s;
+        }
+
+        .allocation-bar.in-view .seg {
+            width: var(--w);
+        }
+
+        .legend {
+            display: grid;
+            gap: 2px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            flex: none;
+        }
+
+        .dot-a {
+            background: var(--accent);
+        }
+
+        .dot-b {
+            background: var(--accent-mid);
+        }
+
+        .dot-c {
+            background: var(--accent-light);
+        }
+
+        .ledger-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--line-strong);
+            font-size: 15px;
+        }
+
+        .ledger-row:last-child {
+            border-bottom: none;
+        }
+
+        .led-item {
+            font-weight: 500;
+        }
+
+        .led-item em {
+            font-style: normal;
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        .led-date {
+            flex: none;
+            width: 58px;
+            font-size: 13px;
+            color: var(--ink-faint);
+        }
+
+        .dots {
+            flex: 1;
+            min-width: 20px;
+            border-bottom: 2px dotted var(--line-strong);
+            transform: translateY(-4px);
+        }
+
+        .amount {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ledger-total {
+            border-top: 2px solid var(--ink);
+            border-bottom: none;
+            margin-top: 4px;
+            padding-top: 14px;
+            font-weight: 700;
+        }
+
+        .ledger-note {
+            margin-top: 16px;
+            font-size: 13.5px;
+            color: var(--ink-faint);
+        }
+
+        .receipt-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r-md);
+            padding: 28px 30px;
+            box-shadow: var(--shadow-md);
+            transform: rotate(.6deg);
+        }
+
+        .receipt-card-head {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--line-strong);
+            margin-bottom: 6px;
+        }
+
+        .receipt-card-head strong {
+            color: var(--ink);
+            font-size: 16px;
+            letter-spacing: 0;
+        }
+
+        .receipt-card-note {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line-strong);
+            font-size: 13px;
+            color: var(--ink-faint);
+        }
+
+        /* ---- Steps ---- */
+        .steps {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+            padding: 8px 0 0;
+        }
+
+        .step {
+            position: relative;
+            border-top: 2px solid var(--line);
+            padding-top: 26px;
+        }
+
+        .step::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 46px;
+            height: 2px;
+            background: var(--accent);
+            transition: width .4s ease;
+        }
+
+        .step:hover::before {
+            width: 90px;
+        }
+
+        .step-num {
+            font-family: var(--display);
+            font-weight: 600;
+            font-style: italic;
+            font-size: 42px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .step h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: var(--ink-soft);
+            font-size: 15px;
+            max-width: 30ch;
+        }
+
+        /* ---- Closing band ---- */
+        .band {
+            background: var(--deep);
+            color: #EDEAE0;
+            border-radius: var(--r-lg);
+            padding: 60px 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .band::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            top: -90px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .14);
+            pointer-events: none;
+        }
+
+        .band::before {
+            content: "";
+            position: absolute;
+            right: -20px;
+            bottom: -120px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .1);
+            pointer-events: none;
+        }
+
+        .band h2 {
+            color: #fff;
+            font-size: clamp(26px, 3vw, 36px);
+        }
+
+        .band p {
+            color: rgba(237, 234, 224, .72);
+            margin-top: 8px;
+            max-width: 46ch;
+        }
+
+        .band-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---- Page head (inner pages) ---- */
+        .page-head {
+            padding: 72px 0 44px;
+            max-width: 760px;
+        }
+
+        .page-head h1 {
+            font-size: clamp(34px, 4.6vw, 54px);
+            letter-spacing: -.015em;
+        }
+
+        .page-intro {
+            color: var(--ink-soft);
+            font-size: 17.5px;
+            margin-top: 16px;
+            max-width: 58ch;
+        }
+
+        .page-meta {
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+        }
+
+        /* ---- Filters ---- */
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 34px;
+        }
+
+        .filter-chip {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1.5px solid var(--line-strong);
+            background: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+            color: var(--ink-soft);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent-strong);
+        }
+
+        .filter-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .cases-note {
+            max-width: 56ch;
+            margin: 44px auto 0;
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        /* ---- Case detail ---- */
+        .case-page-top {
+            padding-top: 36px;
+        }
+
+        .crumbs {
+            margin-bottom: 26px;
+        }
+
+        .crumbs a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+
+        .crumbs a:hover {
+            color: var(--accent-strong);
+        }
+
+        .case-head {
+            max-width: 780px;
+            margin-bottom: 30px;
+        }
+
+        .case-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .case-head h1 {
+            font-size: clamp(32px, 4.4vw, 50px);
+            letter-spacing: -.015em;
+        }
+
+        .case-tagline {
+            margin-top: 14px;
+            font-size: 18px;
+            color: var(--ink-soft);
+            max-width: 60ch;
+        }
+
+        .case-photo {
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 16 / 8.4;
+            margin-bottom: 56px;
+        }
+
+        .case-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .case-section {
+            margin-bottom: 58px;
+        }
+
+        .case-section h2 {
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .story-text p {
+            font-size: 16.5px;
+            line-height: 1.75;
+            color: #3A4A44;
+            max-width: 62ch;
+        }
+
+        .story-text p+p {
+            margin-top: 16px;
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .check-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .check-list .ck {
+            color: var(--accent-strong);
+            flex: none;
+            margin-top: 4px;
+        }
+
+        .timeline {
+            list-style: none;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--line-strong);
+        }
+
+        .update {
+            position: relative;
+            padding: 0 0 28px 6px;
+            border-radius: 10px;
+        }
+
+        .update:last-child {
+            padding-bottom: 4px;
+        }
+
+        .update::before {
+            content: "";
+            position: absolute;
+            left: -27px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-tint);
+        }
+
+        .update-date {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+        }
+
+        .update p {
+            color: var(--ink-soft);
+            margin-top: 4px;
+            font-size: 15px;
+            max-width: 56ch;
+        }
+
+        .update-new {
+            animation: flash 3s ease;
+        }
+
+        @keyframes flash {
+            0% {
+                background: var(--accent-tint);
+            }
+
+            100% {
+                background: transparent;
+            }
+        }
+
+        .support-card {
+            position: sticky;
+            top: 96px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .raised-big {
+            font-family: var(--display);
+            font-size: 34px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            margin-top: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .raised-big.bump {
+            animation: bump .5s ease;
+        }
+
+        @keyframes bump {
+            0% {
+                transform: scale(1);
+            }
+
+            35% {
+                transform: scale(1.06);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .goal-line {
+            color: var(--ink-soft);
+            font-size: 14.5px;
+        }
+
+        .pct-line {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-strong);
+        }
+
+        .meta-rows {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 18px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--line-strong);
+        }
+
+        .meta-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-bottom: 2px;
+        }
+
+        .meta-rows strong {
+            font-size: 14px;
+        }
+
+        .support-note {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--ink-faint);
+            line-height: 1.5;
+        }
+
+        .support-note svg {
+            flex: none;
+            margin-top: 2px;
+            color: var(--accent);
+        }
+
+        .support-note a {
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        /* ---- Transparency ---- */
+        .t-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .t-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .t-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .t-num {
+            font-family: var(--display);
+            font-size: clamp(28px, 3vw, 38px);
+            font-weight: 600;
+            margin-top: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .t-sub {
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+
+        .t-accent {
+            background: var(--accent-tint);
+            border-color: transparent;
+        }
+
+        .t-accent .t-num {
+            color: var(--accent-strong);
+        }
+
+        .t-remaining {
+            border-style: dashed;
+            border-color: var(--line-strong);
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .distribution {
+            margin-top: 24px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 26px;
+        }
+
+        .distribution .ledger-row {
+            border-bottom: none;
+            padding: 0;
+        }
+
+        .split-t {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .t-panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 32px 34px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .t-panel h2 {
+            font-size: 22px;
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .updated {
+            font-size: 13px;
+            color: var(--ink-faint);
+        }
+
+        .honest-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px dashed var(--line-strong);
+        }
+
+        .honest-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .h-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent-tint);
+            color: var(--accent-strong);
+            font-weight: 700;
+            font-size: 13px;
+            display: grid;
+            place-items: center;
+            flex: none;
+            margin-top: 2px;
+        }
+
+        .honest-item strong {
+            font-size: 15.5px;
+        }
+
+        .honest-item p {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin-top: 2px;
+        }
+
+        .quote-block {
+            text-align: center;
+            padding: 84px 0 88px;
+        }
+
+        .quote-block::before {
+            content: "";
+            display: block;
+            width: 44px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--accent);
+            margin: 0 auto 30px;
+        }
+
+        .quote-block blockquote {
+            font-family: var(--display);
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(24px, 3.2vw, 34px);
+            line-height: 1.4;
+            max-width: 24ch;
+            margin: 0 auto;
+        }
+
+        .quote-block figcaption {
+            margin-top: 20px;
+            color: var(--ink-soft);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        /* ---- Donation dialog ---- */
+        .donate-dialog {
+            border: none;
+            border-radius: 22px;
+            padding: 0;
+            width: min(460px, 92vw);
+            box-shadow: var(--shadow-lg);
+            background: var(--card);
+        }
+
+        .donate-dialog::backdrop {
+            background: rgba(13, 30, 24, .52);
+        }
+
+        .dialog-inner {
+            padding: 32px 30px 28px;
+            position: relative;
+        }
+
+        .dialog-inner h3 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .dialog-sub {
+            color: var(--ink-soft);
+            font-size: 14.5px;
+            margin-bottom: 20px;
+        }
+
+        .dialog-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--paper);
+            color: var(--ink-soft);
+            font-size: 15px;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+
+        .dialog-close:hover {
+            background: var(--line);
+            color: var(--ink);
+        }
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .amount-chip {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--line-strong);
+            background: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all .18s ease;
+            color: var(--ink);
+        }
+
+        .amount-chip:hover {
+            border-color: var(--accent);
+        }
+
+        .amount-chip.selected {
+            border-color: var(--accent);
+            background: var(--accent-tint);
+            color: var(--accent-strong);
+        }
+
+        .custom-amount {
+            display: block;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .custom-amount input {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--line-strong);
+            border-radius: 12px;
+            font: inherit;
+            font-size: 15px;
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .custom-amount input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-hint {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #B4552D;
+            font-weight: 600;
+        }
+
+        .demo-hint {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: var(--ink-faint);
+            text-align: center;
+        }
+
+        .dialog-success {
+            text-align: center;
+            padding: 44px 30px 34px;
+        }
+
+        .dialog-success h3 {
+            margin-bottom: 10px;
+        }
+
+        .dialog-success p {
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent-tint);
+            color: var(--accent-strong);
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            animation: pop .5s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.4);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ---- Footer ---- */
+        .site-footer {
+            background: #fff;
+            border-top: 1px solid var(--line);
+            margin-top: 20px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 56px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand .brand {
+            margin-bottom: 12px;
+        }
+
+        .footer-tag {
+            font-family: var(--display);
+            font-style: italic;
+            font-size: 17px;
+            color: var(--ink);
+        }
+
+        .footer-note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--ink-faint);
+            max-width: 38ch;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 12px 34px;
+            align-content: start;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 600;
+            font-size: 14.5px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-strong);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--line);
+            padding: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13.5px;
+            color: var(--ink-faint);
+        }
+
+        /* ---- Reveal on scroll ---- */
+        .js [data-reveal] {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .7s ease var(--d, 0s), transform .7s cubic-bezier(.22, .61, .2, 1) var(--d, 0s);
+        }
+
+        .js [data-reveal].in-view {
+            opacity: 1;
+            transform: none;
+        }
+
+        #how-it-works {
+            scroll-margin-top: 90px;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 1000px) {
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-card {
+                position: static;
+                order: -1;
+                margin-bottom: 44px;
+            }
+
+            .case-photo {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .site-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                gap: 4px;
+                padding: 14px 4%;
+                box-shadow: var(--shadow-md);
+            }
+
+            .nav-open .site-nav {
+                display: flex;
+            }
+
+            .site-nav a {
+                padding: 10px 4px;
+                border-bottom: none;
+            }
+
+            .hero {
+                padding: 48px 0 72px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-photo {
+                margin-inline: auto;
+                max-width: 540px;
+            }
+
+            .hero-receipt {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                margin: -56px auto 0;
+                width: min(340px, 90%);
+                animation: none;
+            }
+
+            .split-grid,
+            .split-t {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .section {
+                padding: 72px 0;
+            }
+
+            .band {
+                padding: 44px 32px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                padding: 26px 8px;
+            }
+
+            .stat+.stat::before {
+                left: 8px;
+                right: 8px;
+                top: 0;
+                bottom: auto;
+                width: auto;
+                height: 1px;
+            }
+
+            .t-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .case-photo {
+                aspect-ratio: 4 / 3;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+        }
+
+        /* ---- Reduced motion ---- */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .js [data-reveal] {
+                opacity: 1;
+                transform: none;
+            }
+
+            .js .mask-inner {
+                transform: none;
+                animation: none;
+            }
+
+            .kenburns img {
+                animation: none;
+            }
+
+            .hero-receipt {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a class="brand" href="#/">
+                <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="9" fill="#147A5E" />
+                    <path
+                        d="M16 24.5C16 24.5 7.5 19.4 7.5 13.2C7.5 10.3 9.8 8 12.6 8C14 8 15.3 8.7 16 9.8C16.7 8.7 18 8 19.4 8C22.2 8 24.5 10.3 24.5 13.2C24.5 19.4 16 24.5 16 24.5Z"
+                        fill="#fff" />
+                </svg>
+                <span>Helping Fund</span>
+            </a>
+
+            <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+                <a href="#/" data-nav="home" class="active">Home</a>
+                <a href="#/cases" data-nav="cases">Help Cases</a>
+                <a href="#/transparency" data-nav="transparency">Transparency</a>
+                <a href="#/how-it-works" data-nav="how">How It Works</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#/cases" class="btn btn-primary btn-sm">Support a Case</a>
+                <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav"
+                    aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= VIEW: HOME ================= -->
+        <section class="view" id="view-home">
+            <div class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <p class="eyebrow">A small, transparent giving fund</p>
+                        <h1 class="hero-title">
+                            <span class="mask"><span class="mask-inner" style="--d:0s">Small Help.</span></span>
+                            <span class="mask"><span class="mask-inner line-2" style="--d:.14s">Real
+                                    Impact.</span></span>
+                        </h1>
+                        <p class="hero-sub">Support people who genuinely need help, and see how your contribution makes
+                            a difference.</p>
+
+                        <div class="hero-actions">
+                            <a href="#/cases" class="btn btn-primary">View Help Cases</a>
+                            <a href="#/how-it-works" class="btn btn-ghost">How It Works</a>
+                        </div>
+
+                        <ul class="trust-row">
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>Every case verified in person</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>Funds paid directly to providers</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>Expenses published monthly</li>
+                        </ul>
+                    </div>
+
+                    <div class="hero-visual" data-reveal>
+                        <figure class="hero-photo kenburns">
+                            <img src="https://picsum.photos/seed/helping-hands-volunteer/840/1000"
+                                alt="A volunteer visiting an elderly neighbour at home" fetchpriority="high">
+                            <span class="badge-verified on-photo">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                                Verified by our team
+                            </span>
+                        </figure>
+
+                        <aside class="hero-receipt" aria-label="Live case example">
+                            <div class="receipt-head"><span>Live case</span><span class="receipt-pct">80%</span></div>
+                            <strong class="receipt-title">Mina’s Heart Surgery</strong>
+                            <div class="progress"><span class="progress-fill" data-progress="80"></span></div>
+                            <div class="receipt-nums"><span><strong>₩2,160,000</strong> raised</span><span>of
+                                    ₩2,700,000</span></div>
+                            <a class="receipt-link" href="#/case/mina-heart-surgery">View case →</a>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-band">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat" data-reveal>
+                            <p class="stat-num" data-count="10000000" data-prefix="₩">₩10,000,000</p>
+                            <p class="stat-label">Funds Raised</p>
+                        </div>
+                        <div class="stat" data-reveal style="--d:.1s">
+                            <p class="stat-num" data-count="24">24</p>
+                            <p class="stat-label">People Helped</p>
+                        </div>
+                        <div class="stat" data-reveal style="--d:.2s">
+                            <p class="stat-num" data-count="9">9</p>
+                            <p class="stat-label">Cases Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section">
+                <div class="container">
+                    <div class="section-head" data-reveal>
+                        <div>
+                            <p class="eyebrow">Open cases</p>
+                            <h2>People Who Need Your Help</h2>
+                        </div>
+                        <a href="#/cases" class="link-more">View all cases →</a>
+                    </div>
+                    <div class="cases-grid" id="featuredCases"></div>
+                </div>
+            </section>
+
+            <section class="section section-tint">
+                <div class="container split-grid">
+                    <div data-reveal>
+                        <p class="eyebrow">Transparency</p>
+                        <h2>Where Your Money Goes</h2>
+                        <p class="split-copy">We group every expense into three simple buckets, so a ₩10,000 donation is
+                            always easy to trace — from your hands to the receipt.</p>
+
+                        <div class="allocation-bar" data-reveal>
+                            <span class="seg seg-a" style="--w:70%"></span>
+                            <span class="seg seg-b" style="--w:20%"></span>
+                            <span class="seg seg-c" style="--w:10%"></span>
+                        </div>
+
+                        <div class="legend">
+                            <div class="ledger-row"><span class="dot dot-a"></span><span
+                                    class="led-item">Medical</span><span class="dots"></span><strong>70%</strong></div>
+                            <div class="ledger-row"><span class="dot dot-b"></span><span class="led-item">Food &amp;
+                                    Living</span><span class="dots"></span><strong>20%</strong></div>
+                            <div class="ledger-row"><span class="dot dot-c"></span><span
+                                    class="led-item">Transportation</span><span class="dots"></span><strong>10%</strong>
+                            </div>
+                        </div>
+
+                        <a href="#/transparency" class="btn btn-primary" style="margin-top:26px">View Transparency</a>
+                    </div>
+
+                    <aside class="receipt-card" data-reveal style="--d:.15s">
+                        <p class="receipt-card-head">If you give <strong>₩100,000</strong></p>
+                        <div class="ledger">
+                            <div class="ledger-row"><span class="led-item">Medical</span><span class="dots"></span><span
+                                    class="amount">₩70,000</span></div>
+                            <div class="ledger-row"><span class="led-item">Food &amp; Living</span><span
+                                    class="dots"></span><span class="amount">₩20,000</span></div>
+                            <div class="ledger-row"><span class="led-item">Transportation</span><span
+                                    class="dots"></span><span class="amount">₩10,000</span></div>
+                        </div>
+                        <p class="receipt-card-note">Average allocation across all 2026 cases. Every single receipt is
+                            photographed and published.</p>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="section" id="how-it-works">
+                <div class="container">
+                    <div class="section-head" data-reveal>
+                        <div>
+                            <p class="eyebrow">How it works</p>
+                            <h2>Three steps. No complexity.</h2>
+                        </div>
+                    </div>
+                    <ol class="steps">
+                        <li class="step" data-reveal>
+                            <span class="step-num">01</span>
+                            <h3>Find a Case</h3>
+                            <p>Choose someone you want to support.</p>
+                        </li>
+                        <li class="step" data-reveal style="--d:.12s">
+                            <span class="step-num">02</span>
+                            <h3>Give Support</h3>
+                            <p>Contribute any amount you are comfortable with.</p>
+                        </li>
+                        <li class="step" data-reveal style="--d:.24s">
+                            <span class="step-num">03</span>
+                            <h3>See the Impact</h3>
+                            <p>Follow updates and see how the funds were used.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="section-sm">
+                <div class="container">
+                    <div class="band" data-reveal>
+                        <div>
+                            <h2>See where your help goes.</h2>
+                            <p>Every won is tracked from your donation to the receipt. Start with any case — or read how
+                                we keep it honest.</p>
+                        </div>
+                        <div class="band-actions">
+                            <a href="#/cases" class="btn btn-light">Support a Case</a>
+                            <a href="#/transparency" class="btn btn-ghost-light">View Transparency</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= VIEW: CASES ================= -->
+        <section class="view" id="view-cases">
+            <div class="container">
+                <div class="page-head" data-reveal>
+                    <p class="eyebrow">Help Cases</p>
+                    <h1>Choose someone to support.</h1>
+                    <p class="page-intro">Six open cases right now. Every one was visited in person, every document
+                        checked, every budget reviewed with the person themselves.</p>
+                    <p class="page-meta">6 open cases · verified in person · updated Aug 12, 2026</p>
+                </div>
+
+                <div class="filter-chips" role="group" aria-label="Filter cases by category">
+                    <button class="filter-chip active" data-filter="All">All</button>
+                    <button class="filter-chip" data-filter="Medical">Medical</button>
+                    <button class="filter-chip" data-filter="Food & Living">Food &amp; Living</button>
+                    <button class="filter-chip" data-filter="Education">Education</button>
+                    <button class="filter-chip" data-filter="Transportation">Transportation</button>
+                </div>
+
+                <div class="cases-grid" id="casesGrid"></div>
+
+                <p class="cases-note" data-reveal>Can’t decide? Every case here was verified in person — you can’t
+                    choose wrong. When a case is fully funded, it closes and new ones take its place.</p>
+            </div>
+
+            <section class="section-sm" style="padding-top:60px">
+                <div class="container">
+                    <div class="band" data-reveal>
+                        <div>
+                            <h2>Every receipt, published.</h2>
+                            <p>Whatever case you choose, you’ll see exactly how the money was spent — in our public
+                                ledger.</p>
+                        </div>
+                        <div class="band-actions">
+                            <a href="#/transparency" class="btn btn-light">View Transparency</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= VIEW: CASE DETAIL ================= -->
+        <section class="view" id="view-case">
+            <div class="container case-page-top">
+                <nav class="crumbs" data-reveal><a href="#/cases">← Back to Help Cases</a></nav>
+
+                <header class="case-head" data-reveal>
+                    <div class="case-chips">
+                        <span class="chip chip-cat" id="caseCategory">Medical</span>
+                        <span class="badge-verified">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            <span id="verifiedText">Verified in person</span>
+                        </span>
+                    </div>
+                    <h1 id="caseTitle">Case title</h1>
+                    <p class="case-tagline" id="caseShort">Short description</p>
+                </header>
+
+                <figure class="case-photo kenburns" data-reveal>
+                    <img id="caseImage" src="" alt="Case photo">
+                </figure>
+
+                <div class="case-grid">
+                    <article>
+                        <section class="case-section">
+                            <p class="section-tag">01 — Story</p>
+                            <h2>The person behind this case</h2>
+                            <div id="caseStory" class="story-text"></div>
+                        </section>
+
+                        <section class="case-section">
+                            <p class="section-tag">02 — Why Help Is Needed</p>
+                            <h2>Why Help Is Needed</h2>
+                            <ul class="check-list" id="caseWhy"></ul>
+                        </section>
+
+                        <section class="case-section">
+                            <p class="section-tag">03 — Fund Breakdown</p>
+                            <h2>Fund Breakdown</h2>
+                            <div class="ledger" id="caseBreakdown"></div>
+                            <p class="ledger-note">The full amount goes to these items — no platform fees. Funds are
+                                paid directly to the provider, never as cash.</p>
+                        </section>
+
+                        <section class="case-section">
+                            <p class="section-tag">04 — Updates</p>
+                            <h2>Updates</h2>
+                            <ul class="timeline" id="caseUpdates"></ul>
+                        </section>
+                    </article>
+
+                    <aside class="support-card" data-reveal>
+                        <span class="badge-verified">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Verified case
+                        </span>
+                        <p class="raised-big" id="raisedAmount" aria-live="polite">₩0</p>
+                        <p class="goal-line">raised of a <strong id="goalAmount">₩0</strong> goal</p>
+                        <div class="progress" style="margin-top:14px"><span class="progress-fill" id="caseProgressFill"
+                                data-progress="0"></span></div>
+                        <p class="pct-line"><span id="pctLabel">0% funded</span></p>
+
+                        <div class="meta-rows">
+                            <div><span class="meta-label">Supporters</span><strong id="supporterCount">0</strong></div>
+                            <div><span class="meta-label">Category</span><strong id="metaCategory">—</strong></div>
+                            <div><span class="meta-label">Payout</span><strong>Direct to provider</strong></div>
+                            <div><span class="meta-label">Receipts</span><strong>Published</strong></div>
+                        </div>
+
+                        <button class="btn btn-primary btn-block js-donate">Support This Case</button>
+
+                        <p class="support-note">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            Every expense from this case appears in our <a href="#/transparency">Transparency
+                                ledger</a>.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+
+            <section class="section-sm" style="padding-top:20px">
+                <div class="container">
+                    <div class="band" data-reveal>
+                        <div>
+                            <h2>Support this case today.</h2>
+                            <p>Any amount helps — and you’ll see the receipts when the funds are used.</p>
+                        </div>
+                        <div class="band-actions">
+                            <button class="btn btn-light js-donate">Support This Case</button>
+                            <a href="#/cases" class="btn btn-ghost-light">Browse Other Cases</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= VIEW: TRANSPARENCY ================= -->
+        <section class="view" id="view-transparency">
+            <div class="container">
+                <div class="page-head" data-reveal>
+                    <p class="eyebrow">Transparency</p>
+                    <h1>Where Does Your Money Go?</h1>
+                    <p class="page-intro">This page is our public ledger. It shows everything we’ve received, everything
+                        we’ve spent, and what’s still waiting to help.</p>
+                </div>
+
+                <section class="t-cards">
+                    <article class="t-card" data-reveal>
+                        <p class="t-label">Total Raised</p>
+                        <p class="t-num" data-count="10000000" data-prefix="₩">₩10,000,000</p>
+                        <p class="t-sub">from 225 supporters since January 2026</p>
+                    </article>
+                    <article class="t-card t-accent" data-reveal style="--d:.1s">
+                        <p class="t-label">Total Distributed</p>
+                        <p class="t-num" data-count="8500000" data-prefix="₩">₩8,500,000</p>
+                        <p class="t-sub">85% already sent directly to providers</p>
+                    </article>
+                    <article class="t-card t-remaining" data-reveal style="--d:.2s">
+                        <p class="t-label">Remaining</p>
+                        <p class="t-num" data-count="1500000" data-prefix="₩">₩1,500,000</p>
+                        <p class="t-sub">reserved for the 6 open cases</p>
+                    </article>
+                </section>
+
+                <div class="distribution" data-reveal>
+                    <div class="ledger-row">
+                        <span class="led-item">Distributed so far</span>
+                        <span class="dots"></span>
+                        <strong>85%</strong>
+                    </div>
+                    <div class="progress" style="margin-top:12px"><span class="progress-fill" data-progress="85"></span>
+                    </div>
+                </div>
+
+                <section class="split-t">
+                    <div class="t-panel" data-reveal>
+                        <div class="panel-head">
+                            <h2>Recent Expenses</h2>
+                            <span class="updated">Updated Aug 12, 2026</span>
+                        </div>
+                        <div class="ledger">
+                            <div class="ledger-row">
+                                <span class="led-date">Aug 9</span>
+                                <span class="led-item">Medical treatment <em>· Soyeon’s medicine</em></span>
+                                <span class="dots"></span>
+                                <span class="amount">₩2,000,000</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="led-date">Aug 2</span>
+                                <span class="led-item">Food support <em>· Grandmother Park, month 1</em></span>
+                                <span class="dots"></span>
+                                <span class="amount">₩500,000</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="led-date">Jul 25</span>
+                                <span class="led-item">Education <em>· Daniel’s after-school term</em></span>
+                                <span class="dots"></span>
+                                <span class="amount">₩300,000</span>
+                            </div>
+                            <div class="ledger-row ledger-total">
+                                <span class="led-date"></span>
+                                <span class="led-item">Distributed this period</span>
+                                <span class="dots"></span>
+                                <span class="amount">₩2,800,000</span>
+                            </div>
+                        </div>
+                        <p class="ledger-note">Showing the 3 most recent expenses. The full ledger is shared with every
+                            donor, quarterly.</p>
+                    </div>
+
+                    <div class="t-panel" data-reveal style="--d:.12s">
+                        <div class="panel-head">
+                            <h2>How We Keep It Honest</h2>
+                        </div>
+                        <div class="honest-item">
+                            <span class="h-num">1</span>
+                            <div><strong>Visited in person.</strong>
+                                <p>Every case is met face-to-face, and documents are checked before it’s published.</p>
+                            </div>
+                        </div>
+                        <div class="honest-item">
+                            <span class="h-num">2</span>
+                            <div><strong>Paid to providers.</strong>
+                                <p>Money goes to hospitals, schools and utility companies directly — never as cash.</p>
+                            </div>
+                        </div>
+                        <div class="honest-item">
+                            <span class="h-num">3</span>
+                            <div><strong>Receipts published.</strong>
+                                <p>Every expense is photographed and added to this ledger, every month.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <figure class="quote-block" data-reveal>
+                    <blockquote>“We believe people deserve to know how their support is being used.”</blockquote>
+                    <figcaption>— The Helping Fund promise</figcaption>
+                </figure>
+            </div>
+
+            <section class="section-sm">
+                <div class="container">
+                    <div class="band" data-reveal>
+                        <div>
+                            <h2>Ready to help someone?</h2>
+                            <p>Pick a case, give any amount, and watch the receipts come in.</p>
+                        </div>
+                        <div class="band-actions">
+                            <a href="#/cases" class="btn btn-light">View Help Cases</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- ============ DEMO DONATION DIALOG (no real payment) ============ -->
+    <dialog id="donateDialog" class="donate-dialog" aria-labelledby="donateTitle">
+        <div class="dialog-inner" id="donateFormView">
+            <button class="dialog-close" id="dialogClose" aria-label="Close">✕</button>
+            <p class="eyebrow">Support this case</p>
+            <h3 id="donateTitle">Case title</h3>
+            <p class="dialog-sub">Funds go directly to the provider. Receipts are published.</p>
+
+            <div class="amount-grid">
+                <button class="amount-chip" data-amount="10000">₩10,000</button>
+                <button class="amount-chip selected" data-amount="30000">₩30,000</button>
+                <button class="amount-chip" data-amount="50000">₩50,000</button>
+                <button class="amount-chip" data-amount="100000">₩100,000</button>
+            </div>
+
+            <label class="custom-amount">Custom amount (₩)
+                <input id="customAmount" type="number" min="1000" step="1000" placeholder="e.g. 25000">
+            </label>
+            <p class="form-hint" id="formHint" hidden>Please enter at least ₩1,000.</p>
+
+            <button class="btn btn-primary btn-block" id="confirmDonate">Give ₩30,000</button>
+            <p class="demo-hint">Demo only — no real payment is processed.</p>
+        </div>
+
+        <div class="dialog-inner dialog-success" id="donateSuccessView" hidden>
+            <div class="success-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                </svg>
+            </div>
+            <h3>Thank you.</h3>
+            <p id="successText"></p>
+            <button class="btn btn-primary btn-block" id="successDone">Done</button>
+        </div>
+    </dialog>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="#/">
+                        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+                            <rect width="32" height="32" rx="9" fill="#147A5E" />
+                            <path
+                                d="M16 24.5C16 24.5 7.5 19.4 7.5 13.2C7.5 10.3 9.8 8 12.6 8C14 8 15.3 8.7 16 9.8C16.7 8.7 18 8 19.4 8C22.2 8 24.5 10.3 24.5 13.2C24.5 19.4 16 24.5 16 24.5Z"
+                                fill="#fff" />
+                        </svg>
+                        <span>Helping Fund</span>
+                    </a>
+                    <p class="footer-tag">“Small Help. Real Impact.”</p>
+                    <p class="footer-note">Demo project — all stories and numbers are sample data. No real donations are
+                        collected.</p>
+                </div>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Helping Fund</p>
+                <p>See where your help goes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================
+           Helping Fund — demo data + mini hash router + UI scripts
+           Everything runs on sample data. No real payments.
+           ========================================================= */
+
+        document.documentElement.classList.add("js");
+
+        // ---------- 1. Demo data ----------
+        const CASES = [
+            {
+                id: "mina-heart-surgery",
+                title: "Mina's Heart Surgery",
+                category: "Medical",
+                image: "https://picsum.photos/seed/mina-heart-girl/900/675",
+                largeImage: "https://picsum.photos/seed/mina-heart-girl/1600/900",
+                short: "Nine-year-old Mina needs one heart operation to run, climb stairs and breathe like her classmates.",
+                verified: "Verified in person · Jul 2026",
+                goal: 2700000, raised: 2160000, supporters: 63,
+                story: [
+                    "Mina is nine years old. She was born with a heart condition that limits her breathing, and she has learned to live quietly while other children run. Her doctors say one operation can change that.",
+                    "Her father works night shifts at a logistics warehouse and her mother cares for Mina's younger brother. The family covers rent and daily life, but the surgery deposit is beyond what they can save. Our team visited the family in Incheon and reviewed the hospital's paperwork before opening this case."
+                ],
+                why: [
+                    "The surgery deposit must be paid before the October operation date is confirmed.",
+                    "Family income covers daily life, but not a one-time medical cost.",
+                    "Post-surgery medicine and hospital trips are not covered by insurance."
+                ],
+                breakdown: [
+                    { item: "Medical treatment", amount: 2000000 },
+                    { item: "Medicine", amount: 500000 },
+                    { item: "Transportation", amount: 200000 }
+                ],
+                updates: [
+                    { date: "Aug 8, 2026", text: "The hospital confirmed an operation date for mid-October. The deposit is the last step before scheduling is locked." },
+                    { date: "Jul 21, 2026", text: "Our team met Mina's family and reviewed the hospital's cost estimate together." },
+                    { date: "Jul 2, 2026", text: "Case opened after a referral from Mina's local community center." }
+                ]
+            },
+            {
+                id: "grandmother-park-winter",
+                title: "Warm Winter for Grandmother Park",
+                category: "Food & Living",
+                image: "https://picsum.photos/seed/grandmother-park-winter/900/675",
+                largeImage: "https://picsum.photos/seed/grandmother-park-winter/1600/900",
+                short: "Grandmother Park, 81, lives alone. This fund covers three months of heating, food and warm bedding.",
+                verified: "Verified in person · Jul 2026",
+                goal: 1200000, raised: 612000, supporters: 38,
+                story: [
+                    "Grandmother Park is 81 and lives alone in a one-room apartment in Mapo-gu, Seoul. Last winter, her heating bill was more than half of her monthly income — so she often chose blankets over heat.",
+                    "Her neighbours check in on her, and the local community center referred her to us. This case covers three months of heating, weekly groceries, and a warm winter bedding set."
+                ],
+                why: [
+                    "Heating costs exceed half of her monthly income.",
+                    "Groceries are currently limited to one proper meal a day.",
+                    "There is no family nearby to help with winter costs."
+                ],
+                breakdown: [
+                    { item: "Heating support", amount: 600000 },
+                    { item: "Food for 3 months", amount: 450000 },
+                    { item: "Warm bedding", amount: 150000 }
+                ],
+                updates: [
+                    { date: "Aug 5, 2026", text: "The first month of heating support was paid directly to the utility company." },
+                    { date: "Jul 14, 2026", text: "Case opened after a referral from the Mapo community center." }
+                ]
+            },
+            {
+                id: "daniels-first-term",
+                title: "Daniel's First School Term",
+                category: "Education",
+                image: "https://picsum.photos/seed/daniel-school-boy/900/675",
+                largeImage: "https://picsum.photos/seed/daniel-school-boy/1600/900",
+                short: "Daniel starts middle school in March. This covers his supplies, uniform and one term of after-school care.",
+                verified: "Verified in person · Jul 2026",
+                goal: 800000, raised: 728000, supporters: 54,
+                story: [
+                    "Daniel is 12 and starts middle school this March. He lives with his grandmother, who supports them both on part-time cleaning work.",
+                    "His teacher told us Daniel does his homework at school because home is cold in the evenings. This case covers his school supplies, his uniform, and one term of the after-school program where he studies and eats dinner."
+                ],
+                why: [
+                    "The uniform and supplies are required before the term starts.",
+                    "The after-school program includes a proper dinner every day.",
+                    "His grandmother's income covers rent and bills, and little else."
+                ],
+                breakdown: [
+                    { item: "School supplies", amount: 350000 },
+                    { item: "Uniform & shoes", amount: 250000 },
+                    { item: "After-school program", amount: 200000 }
+                ],
+                updates: [
+                    { date: "Aug 10, 2026", text: "Uniform ordered in the right size — Daniel was measured at the school office." },
+                    { date: "Jul 30, 2026", text: "The school confirmed the after-school program fee for one term." },
+                    { date: "Jul 9, 2026", text: "Case opened after a referral from Daniel's homeroom teacher." }
+                ]
+            },
+            {
+                id: "mr-lee-road-back",
+                title: "Mr. Lee's Road Back to Work",
+                category: "Transportation",
+                image: "https://picsum.photos/seed/mr-lee-commute/900/675",
+                largeImage: "https://picsum.photos/seed/mr-lee-commute/1600/900",
+                short: "After a workplace injury, Mr. Lee needs six months of transport support to finish rehab and return to work.",
+                verified: "Verified in person · Jul 2026",
+                goal: 600000, raised: 186000, supporters: 17,
+                story: [
+                    "Mr. Lee, 47, injured his leg at a construction site last spring. The surgery went well, but rehabilitation means three hospital trips a week across the city.",
+                    "He is close to finishing rehab and returning to part-time work — but frequent medical transport has drained his savings. This case covers six months of getting to and from the clinic."
+                ],
+                why: [
+                    "Rehab requires three hospital visits every week.",
+                    "Public transport is not practical with his current mobility.",
+                    "His return-to-work date depends on finishing rehab on schedule."
+                ],
+                breakdown: [
+                    { item: "Medical transport pass", amount: 360000 },
+                    { item: "Mobility aid", amount: 240000 }
+                ],
+                updates: [
+                    { date: "Jul 26, 2026", text: "The rehab schedule was confirmed through October." },
+                    { date: "Jul 3, 2026", text: "Case opened with documents from Mr. Lee's clinic." }
+                ]
+            },
+            {
+                id: "soyeon-monthly-medicine",
+                title: "Soyeon's Monthly Medicine",
+                category: "Medical",
+                image: "https://picsum.photos/seed/soyeon-medicine/900/675",
+                largeImage: "https://picsum.photos/seed/soyeon-medicine/1600/900",
+                short: "Soyeon, 29, lives with a chronic condition. This funds one year of medicine her insurance doesn't cover.",
+                verified: "Verified in person · Jun 2026",
+                goal: 2400000, raised: 1512000, supporters: 41,
+                story: [
+                    "Soyeon is 29 and works part-time at a bakery. She lives with an autoimmune condition that requires monthly medication not covered by national insurance.",
+                    "Without the medicine, flare-ups keep her away from work for weeks — which costs her the very income that pays for the medicine. This fund covers twelve months of treatment, purchased through her hospital pharmacy."
+                ],
+                why: [
+                    "Her medicine is not covered by national insurance.",
+                    "Skipping doses leads to weeks of lost work.",
+                    "Part-time income covers rent and food, and nothing more."
+                ],
+                breakdown: [
+                    { item: "Monthly medicine", amount: 1800000 },
+                    { item: "Clinic visits", amount: 300000 },
+                    { item: "Blood tests", amount: 300000 }
+                ],
+                updates: [
+                    { date: "Aug 11, 2026", text: "Three months of medicine were paid to the hospital pharmacy — receipts published in the ledger." },
+                    { date: "Jul 18, 2026", text: "Our team reviewed Soyeon's prescription and cost plan at her clinic." },
+                    { date: "Jun 28, 2026", text: "Case opened after a referral from her hospital social worker." }
+                ]
+            },
+            {
+                id: "mr-kim-new-glasses",
+                title: "New Glasses for Mr. Kim",
+                category: "Medical",
+                image: "https://picsum.photos/seed/mr-kim-glasses/900/675",
+                largeImage: "https://picsum.photos/seed/mr-kim-glasses/1600/900",
+                short: "Mr. Kim, 68, delivers vegetables with taped-together glasses. A check-up and new lenses keep him working safely.",
+                verified: "Verified in person · Jul 2026",
+                goal: 350000, raised: 122500, supporters: 12,
+                story: [
+                    "Mr. Kim, 68, delivers vegetables on a small cart around his district. His glasses are held together with tape, and his prescription is six years old.",
+                    "A basic eye exam and new glasses are enough to keep him working safely. The optician near his market agreed to a fair fixed price — we checked the quote."
+                ],
+                why: [
+                    "His current glasses are broken and the prescription is out of date.",
+                    "His work depends on clear vision while moving through traffic.",
+                    "The exam and glasses together cost about one week of his income."
+                ],
+                breakdown: [
+                    { item: "Eye exam", amount: 50000 },
+                    { item: "New glasses", amount: 300000 }
+                ],
+                updates: [
+                    { date: "Aug 2, 2026", text: "Quote confirmed with the optician — fixed at ₩300,000 for the glasses." },
+                    { date: "Jul 29, 2026", text: "Case opened after Mr. Kim visited the district welfare office." }
+                ]
+            }
+        ];
+
+        // ---------- 2. Helpers ----------
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const CHECK_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+        function formatWon(n) { return "₩" + Math.round(n).toLocaleString("en-US"); }
+        function fundedPercent(c) { return Math.min(100, Math.round((c.raised / c.goal) * 100)); }
+        function getCaseById(id) { return CASES.find(c => c.id === id) || CASES[0]; }
+
+        // ---------- 3. Case cards ----------
+        function caseCardHTML(c, i) {
+            const pct = fundedPercent(c);
+            return `
+        <article class="case-card" data-reveal style="--d:${i * 0.07}s">
+          <a class="case-media" href="#/case/${c.id}" tabindex="-1" aria-hidden="true">
+            <img src="${c.image}" alt="" loading="lazy">
+            <span class="chip chip-cat">${c.category}</span>
+          </a>
+          <span class="badge-verified on-photo card-verified">${CHECK_ICON} Verified</span>
+          <div class="case-body">
+            <h3 class="case-title"><a href="#/case/${c.id}">${c.title}</a></h3>
+            <p class="case-desc">${c.short}</p>
+            <div class="case-figures">
+              <span class="fig-raised">${formatWon(c.raised)} raised</span>
+              <span class="fig-goal">goal ${formatWon(c.goal)}</span>
+            </div>
+            <div class="progress" role="img" aria-label="${pct}% funded">
+              <span class="progress-fill" data-progress="${pct}"></span>
+            </div>
+            <div class="case-foot">
+              <span class="case-meta">${pct}% funded · ${c.supporters} supporters</span>
+              <a class="btn btn-ghost btn-sm" href="#/case/${c.id}">View Case</a>
+            </div>
+          </div>
+        </article>`;
+        }
+
+        function renderCards(container, list) {
+            container.innerHTML = list.map(caseCardHTML).join("");
+            observeAll(container);
+        }
+
+        // ---------- 4. Scroll animations ----------
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                reveal(entry.target);
+                io.unobserve(entry.target);
+            });
+        }, { threshold: 0.18 });
+
+        function reveal(el) {
+            if (el.classList.contains("progress-fill")) {
+                el.style.width = el.dataset.progress + "%";
+            } else if (el.hasAttribute("data-count")) {
+                animateCount(el);
+            } else {
+                el.classList.add("in-view");
+            }
+        }
+
+        function animateCount(el) {
+            const target = parseInt(el.dataset.count, 10);
+            const prefix = el.dataset.prefix || "";
+            if (prefersReducedMotion) {
+                el.textContent = prefix + target.toLocaleString("en-US");
+                return;
+            }
+            const duration = 1400;
+            const start = performance.now();
+            function tick(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = prefix + Math.round(target * eased).toLocaleString("en-US");
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function observeAll(scope = document) {
+            scope.querySelectorAll("[data-reveal], [data-count], .progress-fill").forEach(el => io.observe(el));
+        }
+
+        // ---------- 5. Header + mobile nav ----------
+        const header = document.getElementById("siteHeader");
+        const navToggle = document.getElementById("navToggle");
+
+        window.addEventListener("scroll", () => {
+            header.classList.toggle("scrolled", window.scrollY > 8);
+        }, { passive: true });
+
+        navToggle.addEventListener("click", () => {
+            const open = document.body.classList.toggle("nav-open");
+            navToggle.setAttribute("aria-expanded", open);
+        });
+
+        document.querySelectorAll(".site-nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                document.body.classList.remove("nav-open");
+                navToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // ---------- 6. Mini hash router ----------
+        const views = {
+            home: document.getElementById("view-home"),
+            cases: document.getElementById("view-cases"),
+            case: document.getElementById("view-case"),
+            transparency: document.getElementById("view-transparency")
+        };
+
+        function setActiveNav(name) {
+            document.querySelectorAll("[data-nav]").forEach(a => {
+                a.classList.toggle("active", a.dataset.nav === name);
+            });
+        }
+
+        function showView(name) {
+            Object.values(views).forEach(v => v.classList.remove("active"));
+            views[name].classList.add("active");
+            setActiveNav(name === "case" ? "cases" : name);
+        }
+
+        function router() {
+            const hash = location.hash || "#/";
+
+            if (hash.startsWith("#/case/")) {
+                const c = getCaseById(hash.slice(7));
+                fillCasePage(c);
+                showView("case");
+                window.scrollTo(0, 0);
+            } else if (hash.startsWith("#/cases")) {
+                showView("cases");
+                window.scrollTo(0, 0);
+            } else if (hash.startsWith("#/transparency")) {
+                showView("transparency");
+                window.scrollTo(0, 0);
+            } else if (hash.startsWith("#/how")) {
+                showView("home");
+                document.getElementById("how-it-works")
+                    .scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+            } else {
+                showView("home");
+                window.scrollTo(0, 0);
+            }
+        }
+
+        window.addEventListener("hashchange", router);
+
+        // ---------- 7. Case detail fill ----------
+        let currentCase = null;
+
+        function fillCasePage(c) {
+            currentCase = c;
+            const pct = fundedPercent(c);
+            document.title = c.title + " — Helping Fund";
+
+            document.getElementById("caseTitle").textContent = c.title;
+            document.getElementById("caseShort").textContent = c.short;
+            document.getElementById("caseCategory").textContent = c.category;
+            document.getElementById("verifiedText").textContent = c.verified;
+
+            const img = document.getElementById("caseImage");
+            img.src = c.largeImage;
+            img.alt = "Photo for the case: " + c.title;
+
+            document.getElementById("caseStory").innerHTML =
+                c.story.map(p => `<p>${p}</p>`).join("");
+
+            document.getElementById("caseWhy").innerHTML = c.why
+                .map(item => `<li><span class="ck">${CHECK_ICON}</span>${item}</li>`)
+                .join("");
+
+            const total = c.breakdown.reduce((sum, b) => sum + b.amount, 0);
+            document.getElementById("caseBreakdown").innerHTML =
+                c.breakdown.map(b => `
+          <div class="ledger-row">
+            <span class="led-item">${b.item}</span>
+            <span class="dots"></span>
+            <span class="amount">${formatWon(b.amount)}</span>
+          </div>`).join("") +
+                `<div class="ledger-row ledger-total">
+           <span class="led-item">Total needed</span>
+           <span class="dots"></span>
+           <span class="amount">${formatWon(total)}</span>
+         </div>`;
+
+            document.getElementById("caseUpdates").innerHTML = c.updates
+                .map(u => `<li class="update"><span class="update-date">${u.date}</span><p>${u.text}</p></li>`)
+                .join("");
+
+            document.getElementById("raisedAmount").textContent = formatWon(c.raised);
+            document.getElementById("goalAmount").textContent = formatWon(c.goal);
+            document.getElementById("pctLabel").textContent = pct + "% funded";
+            document.getElementById("supporterCount").textContent = c.supporters;
+            document.getElementById("metaCategory").textContent = c.category;
+
+            const fill = document.getElementById("caseProgressFill");
+            fill.style.width = "0"; // reset so it animates again on each visit
+            fill.dataset.progress = pct;
+            io.observe(fill);
+        }
+
+        // ---------- 8. Demo donation dialog ----------
+        const dialog = document.getElementById("donateDialog");
+        let amount = 30000;
+
+        const chips = dialog.querySelectorAll(".amount-chip");
+        const customInput = document.getElementById("customAmount");
+        const confirmBtn = document.getElementById("confirmDonate");
+        const formHint = document.getElementById("formHint");
+        const formView = document.getElementById("donateFormView");
+        const successView = document.getElementById("donateSuccessView");
+
+        function updateConfirmButton() {
+            confirmBtn.textContent = amount > 0 ? "Give " + formatWon(amount) : "Enter an amount";
+        }
+
+        chips.forEach(chip => {
+            chip.addEventListener("click", () => {
+                chips.forEach(c => c.classList.remove("selected"));
+                chip.classList.add("selected");
+                customInput.value = "";
+                amount = parseInt(chip.dataset.amount, 10);
+                formHint.hidden = true;
+                updateConfirmButton();
+            });
+        });
+
+        customInput.addEventListener("input", () => {
+            chips.forEach(c => c.classList.remove("selected"));
+            amount = parseInt(customInput.value, 10) || 0;
+            formHint.hidden = true;
+            updateConfirmButton();
+        });
+
+        document.querySelectorAll(".js-donate").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.getElementById("donateTitle").textContent = currentCase ? currentCase.title : "This case";
+                formView.hidden = false;
+                successView.hidden = true;
+                updateConfirmButton();
+                dialog.showModal();
+            });
+        });
+
+        document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
+        document.getElementById("successDone").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+
+        confirmBtn.addEventListener("click", () => {
+            if (!amount || amount < 1000) {
+                formHint.hidden = false;
+                customInput.focus();
+                return;
+            }
+
+            // Update demo data + visible numbers
+            currentCase.raised += amount;
+            currentCase.supporters += 1;
+            const pct = fundedPercent(currentCase);
+
+            const raisedEl = document.getElementById("raisedAmount");
+            raisedEl.textContent = formatWon(currentCase.raised);
+            raisedEl.classList.remove("bump");
+            void raisedEl.offsetWidth; // restart animation
+            raisedEl.classList.add("bump");
+
+            document.getElementById("supporterCount").textContent = currentCase.supporters;
+            document.getElementById("pctLabel").textContent = pct + "% funded";
+            document.getElementById("caseProgressFill").style.width = pct + "%";
+
+            // Fresh timeline entry
+            const li = document.createElement("li");
+            li.className = "update update-new";
+            li.innerHTML = `<span class="update-date">Just now</span>
+        <p>A demo donation of ${formatWon(amount)} was added to this case — by you.</p>`;
+            document.getElementById("caseUpdates").prepend(li);
+
+            document.getElementById("successText").textContent =
+                `Your ${formatWon(amount)} would go straight to “${currentCase.title}” — paid directly to the provider, with the receipt published. This is a demo, so no money moved.`;
+            formView.hidden = true;
+            successView.hidden = false;
+        });
+
+        // ---------- 9. Footer placeholder links ----------
+        document.querySelectorAll(".footer-links a").forEach(a => {
+            a.addEventListener("click", e => e.preventDefault());
+        });
+
+        // ---------- 10. Boot ----------
+        renderCards(document.getElementById("featuredCases"), CASES.slice(0, 4));
+        renderCards(document.getElementById("casesGrid"), CASES);
+
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+                const cat = chip.dataset.filter;
+                renderCards(document.getElementById("casesGrid"),
+                    cat === "All" ? CASES : CASES.filter(c => c.category === cat));
+            });
+        });
+
+        // Reset counters to zero so they animate up when seen
+        document.querySelectorAll("[data-count]").forEach(el => {
+            el.textContent = (el.dataset.prefix || "") + "0";
+        });
+
+        observeAll();
+        router(); // show the right view for the current URL
+    </script>
+</body>
+
+</html>
